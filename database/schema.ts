@@ -7,6 +7,15 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class PollOptionVoteSchema extends BaseModel {
+  static $columns = ['pollOptionId', 'voteId'] as const
+  $columns = PollOptionVoteSchema.$columns
+  @column()
+  declare pollOptionId: number
+  @column({ isPrimary: true })
+  declare voteId: number
+}
+
 export class PollOptionSchema extends BaseModel {
   static $columns = ['createdAt', 'id', 'label', 'pollId', 'position', 'updatedAt'] as const
   $columns = PollOptionSchema.$columns
@@ -87,4 +96,21 @@ export class UserSchema extends BaseModel {
   declare password: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+}
+
+export class VoteSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'ipHash', 'pollId', 'userId', 'voterId'] as const
+  $columns = VoteSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare ipHash: string
+  @column()
+  declare pollId: number
+  @column()
+  declare userId: number | null
+  @column()
+  declare voterId: string
 }
