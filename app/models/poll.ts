@@ -1,13 +1,17 @@
 import { PollSchema } from '#database/schema'
 import User from '#models/user'
 import string from '@adonisjs/core/helpers/string'
-import { belongsTo, beforeCreate, column } from '@adonisjs/lucid/orm'
-import type { BelongsTo } from '@adonisjs/lucid/types/relations'
+import PollOption from '#models/poll_option'
+import { belongsTo, beforeCreate, column, hasMany } from '@adonisjs/lucid/orm'
+import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 import { DateTime } from 'luxon'
 
 export default class Poll extends PollSchema {
   @belongsTo(() => User)
   declare user: BelongsTo<typeof User>
+
+  @hasMany(() => PollOption)
+  declare options: HasMany<typeof PollOption>
 
   @column({ consume: (value) => Boolean(value) })
   declare allowMultiple: boolean
