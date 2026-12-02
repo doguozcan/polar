@@ -34,7 +34,21 @@ export class PollOptionSchema extends BaseModel {
 }
 
 export class PollSchema extends BaseModel {
-  static $columns = ['allowMultiple', 'closedAt', 'closesAt', 'createdAt', 'description', 'id', 'manageTokenHash', 'maxChoices', 'publicId', 'resultsVisibility', 'title', 'updatedAt', 'userId'] as const
+  static $columns = [
+    'allowMultiple',
+    'closedAt',
+    'closesAt',
+    'createdAt',
+    'description',
+    'id',
+    'manageTokenHash',
+    'maxChoices',
+    'publicId',
+    'resultsVisibility',
+    'title',
+    'updatedAt',
+    'userId',
+  ] as const
   $columns = PollSchema.$columns
   @column()
   declare allowMultiple: boolean
