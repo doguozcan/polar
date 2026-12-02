@@ -34,21 +34,7 @@ export class PollOptionSchema extends BaseModel {
 }
 
 export class PollSchema extends BaseModel {
-  static $columns = [
-    'allowMultiple',
-    'closedAt',
-    'closesAt',
-    'createdAt',
-    'description',
-    'id',
-    'manageTokenHash',
-    'maxChoices',
-    'publicId',
-    'resultsVisibility',
-    'title',
-    'updatedAt',
-    'userId',
-  ] as const
+  static $columns = ['allowMultiple', 'closedAt', 'closesAt', 'createdAt', 'description', 'id', 'maxChoices', 'publicId', 'resultsVisibility', 'title', 'updatedAt', 'userId'] as const
   $columns = PollSchema.$columns
   @column()
   declare allowMultiple: boolean
@@ -63,8 +49,6 @@ export class PollSchema extends BaseModel {
   @column({ isPrimary: true })
   declare id: number
   @column()
-  declare manageTokenHash: string | null
-  @column()
   declare maxChoices: number | null
   @column()
   declare publicId: string
@@ -75,7 +59,18 @@ export class PollSchema extends BaseModel {
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()
-  declare userId: number | null
+  declare userId: number
+}
+
+export class RateLimitSchema extends BaseModel {
+  static $columns = ['expire', 'key', 'points'] as const
+  $columns = RateLimitSchema.$columns
+  @column()
+  declare expire: bigint | number | null
+  @column({ isPrimary: true })
+  declare key: string
+  @column()
+  declare points: number
 }
 
 export class RememberMeTokenSchema extends BaseModel {
@@ -113,18 +108,14 @@ export class UserSchema extends BaseModel {
 }
 
 export class VoteSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'ipHash', 'pollId', 'userId', 'voterId'] as const
+  static $columns = ['createdAt', 'id', 'pollId', 'userId'] as const
   $columns = VoteSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column({ isPrimary: true })
   declare id: number
   @column()
-  declare ipHash: string
-  @column()
   declare pollId: number
   @column()
-  declare userId: number | null
-  @column()
-  declare voterId: string
+  declare userId: number
 }
