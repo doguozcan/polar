@@ -7,6 +7,37 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class PollSchema extends BaseModel {
+  static $columns = ['allowMultiple', 'closedAt', 'closesAt', 'createdAt', 'description', 'id', 'manageTokenHash', 'maxChoices', 'publicId', 'resultsVisibility', 'title', 'updatedAt', 'userId'] as const
+  $columns = PollSchema.$columns
+  @column()
+  declare allowMultiple: boolean
+  @column.dateTime()
+  declare closedAt: DateTime | null
+  @column.dateTime()
+  declare closesAt: DateTime | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare description: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare manageTokenHash: string | null
+  @column()
+  declare maxChoices: number | null
+  @column()
+  declare publicId: string
+  @column()
+  declare resultsVisibility: string
+  @column()
+  declare title: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number | null
+}
+
 export class RememberMeTokenSchema extends BaseModel {
   static $columns = ['createdAt', 'expiresAt', 'hash', 'id', 'tokenableId', 'updatedAt'] as const
   $columns = RememberMeTokenSchema.$columns
