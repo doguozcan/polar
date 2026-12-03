@@ -2,8 +2,10 @@
 import { type Data } from '@generated/data'
 import { Form } from '@adonisjs/inertia/vue'
 import { Head } from '@inertiajs/vue3'
-import { Check, Clock, Eye, Lock, Trash2 } from '@lucide/vue'
+import { Check, Clock, Eye, Lock, Share2, Trash2 } from '@lucide/vue'
+import { useClipboard } from '@vueuse/core'
 import { watch } from 'vue'
+import { toast } from 'vue-sonner'
 import { celebrate } from '~/lib/confetti'
 
 const props = defineProps<{
@@ -22,6 +24,14 @@ watch(
     }
   }
 )
+
+const { copy, copied } = useClipboard({ legacy: true })
+
+async function sharePoll() {
+  await copy(`${window.location.origin}${window.location.pathname}`)
+
+  toast.success('The poll link has been copied!')
+}
 
 function votes(optionId: number) {
   return props.results?.votes[optionId] ?? 0
@@ -144,7 +154,13 @@ function formatDate(date: string) {
             <template v-else>Never expires</template>
           </Badge>
 
-          <div v-if="canClose || canDelete" class="ml-auto flex gap-2">
+          <div class="ml-auto flex gap-2">
+            <Button variant="outline" size="sm" @click="sharePoll">
+              <Check v-if="copied" />
+              <Share2 v-else />
+              Share poll
+            </Button>
+
             <AlertDialog v-if="canClose">
               <AlertDialogTrigger as-child>
                 <Button variant="destructive" size="sm">
