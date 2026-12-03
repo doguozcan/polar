@@ -50,14 +50,26 @@ const allowMultiple = ref(false)
             <FieldLabel for="allowMultiple">Allow multiple choices</FieldLabel>
           </Field>
 
-          <FormField
-            v-if="allowMultiple"
-            name="maxChoices"
-            label="Maximum Choices"
-            type="number"
-            :error="errors.maxChoices"
-            required
-          />
+          <Field v-if="allowMultiple">
+            <FieldLabel for="maxChoices">Maximum Choices</FieldLabel>
+            <NumberField
+              id="maxChoices"
+              name="maxChoices"
+              :default-value="2"
+              :min="2"
+              :max="optionsCount"
+              required
+            >
+              <NumberFieldContent>
+                <NumberFieldDecrement />
+                <NumberFieldInput />
+                <NumberFieldIncrement />
+              </NumberFieldContent>
+            </NumberField>
+            <FieldDescription v-if="errors.maxChoices" class="text-destructive">
+              {{ errors.maxChoices }}
+            </FieldDescription>
+          </Field>
 
           <Field>
             <FieldLabel for="resultsVisibility">Results Visibility</FieldLabel>
