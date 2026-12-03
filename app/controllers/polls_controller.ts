@@ -6,10 +6,13 @@ import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 
 export default class PollsController {
-  async index({ inertia }: HttpContext) {
-    const polls = await Poll.query().orderBy('createdAt', 'desc')
+  async index({ inertia, request }: HttpContext) {
+    const page = request.input('page', 1)
+    const polls = await Poll.query().orderBy('createdAt', 'desc').paginate(page, 5)
 
-    return inertia.render('polls/Index', { polls: PollTransformer.transform(polls) })
+    return inertia.render('polls/Index', {
+      polls: PollTransformer.paginate(polls.all(), polls.getMeta()),
+    })
   }
 
   async create({ inertia }: HttpContext) {
@@ -45,6 +48,6 @@ export default class PollsController {
 
     session.flash('success', 'Your poll has been created successfully!')
 
-    return response.redirect().toRoute('dashboard')
+    return response.redirect().toRoute('polls.index')
   }
 }

@@ -25,7 +25,7 @@ router
 
 router
   .group(() => {
-    router.resource('polls', controllers.Polls).only(['create', 'store'])
+    router.resource('polls', controllers.Polls).only(['index', 'create', 'store'])
 
     router.post('sign-out', [controllers.Session, 'destroy'])
   })

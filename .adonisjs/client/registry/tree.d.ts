@@ -13,6 +13,7 @@ export interface ApiDefinition {
     destroy: typeof routes['session.destroy']
   }
   polls: {
+    index: typeof routes['polls.index']
     create: typeof routes['polls.create']
     store: typeof routes['polls.store']
   }
