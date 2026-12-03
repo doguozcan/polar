@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import { Form } from '@adonisjs/inertia/vue'
-import { type DateValue, getLocalTimeZone, today } from '@internationalized/date'
+import {
+  type DateValue,
+  getLocalTimeZone,
+  now,
+  parseTime,
+  toCalendarDateTime,
+  toTime,
+  today,
+} from '@internationalized/date'
 import { ChevronDownIcon, Grip } from '@lucide/vue'
 import { useSortable } from '@vueuse/integrations/useSortable'
-import { type Ref, ref, useTemplateRef } from 'vue'
+import { type Ref, computed, ref, useTemplateRef } from 'vue'
 
 const MAX_OPTIONS = 100
 
@@ -27,7 +35,14 @@ function addOption() {
 
 const neverExpires = ref(true)
 const isCalendarOpen = ref(false)
-const closesAt = ref(today(getLocalTimeZone())) as Ref<DateValue>
+const closesAt = ref(today(getLocalTimeZone()).add({ weeks: 1 })) as Ref<DateValue>
+const closesAtTime = ref(toTime(now(getLocalTimeZone())).toString().slice(0, 8))
+
+const closesAtIso = computed(() =>
+  toCalendarDateTime(closesAt.value, parseTime(closesAtTime.value || '00:00'))
+    .toDate(getLocalTimeZone())
+    .toISOString()
+)
 </script>
 
 <template>
@@ -133,26 +148,41 @@ const closesAt = ref(today(getLocalTimeZone())) as Ref<DateValue>
 
           <Field v-if="!neverExpires">
             <FieldLabel for="closesAt">Closes At</FieldLabel>
-            <Popover v-model:open="isCalendarOpen">
-              <PopoverTrigger as-child>
-                <Button
-                  id="closesAt"
-                  type="button"
-                  variant="outline"
-                  class="justify-between font-normal"
-                >
-                  {{ closesAt.toDate(getLocalTimeZone()).toLocaleDateString() }}
-                  <ChevronDownIcon />
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent class="w-auto overflow-hidden p-0" align="start">
-                <Calendar
-                  v-model="closesAt"
-                  prevent-deselect
-                  @update:model-value="isCalendarOpen = false"
-                />
-              </PopoverContent>
-            </Popover>
+            <div class="flex gap-2">
+              <Popover v-model:open="isCalendarOpen">
+                <PopoverTrigger as-child>
+                  <Button
+                    id="closesAt"
+                    type="button"
+                    variant="outline"
+                    class="flex-1 justify-between font-normal"
+                  >
+                    {{
+                      closesAt
+                        .toDate(getLocalTimeZone())
+                        .toLocaleDateString('en-US', { dateStyle: 'full' })
+                    }}
+                    <ChevronDownIcon />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent class="w-auto overflow-hidden p-0" align="start">
+                  <Calendar
+                    v-model="closesAt"
+                    :min-value="today(getLocalTimeZone())"
+                    prevent-deselect
+                    @update:model-value="isCalendarOpen = false"
+                  />
+                </PopoverContent>
+              </Popover>
+              <Input
+                v-model="closesAtTime"
+                type="time"
+                step="1"
+                aria-label="Closing time"
+                class="w-32"
+              />
+            </div>
+            <input type="hidden" name="closesAt" :value="closesAtIso" />
             <FieldDescription v-if="errors.closesAt" class="text-destructive">
               {{ errors.closesAt }}
             </FieldDescription>

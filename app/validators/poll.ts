@@ -27,5 +27,8 @@ export const createPollValidator = vine.create({
     .optional()
     .requiredWhen((field) => vine.helpers.isTrue(field.parent.allowMultiple)),
   resultsVisibility: vine.enum(['public', 'after_vote', 'owner'] as const),
-  closesAt: vine.date().optional(),
+  closesAt: vine
+    .date({ formats: ['iso8601'] })
+    .after(() => new Date().toISOString(), { compare: 'second' })
+    .optional(),
 })
