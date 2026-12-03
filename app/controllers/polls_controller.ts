@@ -15,6 +15,8 @@ export default class PollsController {
 
     const polls = await Poll.query()
       .if(filter === 'mine', (query) => query.where('userId', auth.getUserOrFail().id))
+      .preload('user')
+      .withCount('votes')
       .orderBy('createdAt', 'desc')
       .paginate(page, 5)
 

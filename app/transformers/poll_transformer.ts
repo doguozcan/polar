@@ -18,6 +18,11 @@ export default class PollTransformer extends BaseTransformer<Poll> {
       ]),
       isOpen: this.resource.isOpen,
       options: PollOptionTransformer.transform(this.whenLoaded(this.resource.options)),
+      ownerName: this.resource.$preloaded.user ? this.resource.user.fullName : undefined,
+      votersCount:
+        this.resource.$extras.votes_count === undefined
+          ? undefined
+          : Number(this.resource.$extras.votes_count),
     }
   }
 }

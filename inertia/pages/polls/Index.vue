@@ -2,7 +2,15 @@
 import { type Data } from '@generated/data'
 import { Link } from '@adonisjs/inertia/vue'
 import { Head } from '@inertiajs/vue3'
-import { ChevronLeft, ChevronRight } from '@lucide/vue'
+import {
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  ListChecks,
+  User,
+  Users,
+} from '@lucide/vue'
 
 const props = defineProps<{
   polls: {
@@ -17,6 +25,43 @@ const props = defineProps<{
 
 function pageQuery(page: number) {
   return props.filter === 'mine' ? { page, filter: 'mine' } : { page }
+}
+
+function plural(count: number, word: string) {
+  return `${count} ${word}${count === 1 ? '' : 's'}`
+}
+
+function formatDate(date: string) {
+  return new Date(date).toLocaleDateString('en-US', { dateStyle: 'long' })
+}
+
+function timeLeft(poll: Data.Poll) {
+  if (poll.closedAt) {
+    return `Closed ${formatDate(poll.closedAt)}`
+  }
+
+  if (!poll.closesAt) {
+    return 'Never expires'
+  }
+
+  const minutes = Math.floor((new Date(poll.closesAt).getTime() - Date.now()) / 60_000)
+
+  if (minutes <= 0) {
+    return `Expired ${formatDate(poll.closesAt)}`
+  }
+
+  const days = Math.floor(minutes / 1440)
+  const hours = Math.floor((minutes % 1440) / 60)
+
+  if (days > 0) {
+    return `${plural(days, 'day')} ${plural(hours, 'hour')} left`
+  }
+
+  if (hours > 0) {
+    return `${plural(hours, 'hour')} ${plural(minutes % 60, 'minute')} left`
+  }
+
+  return `${plural(minutes, 'minute')} left`
 }
 </script>
 
@@ -51,6 +96,31 @@ function pageQuery(page: number) {
           </Badge>
         </CardAction>
       </CardHeader>
+
+      <CardContent
+        class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground [&_svg]:size-4"
+      >
+        <span class="flex items-center gap-1.5">
+          <User />
+          {{ poll.ownerName ?? 'Unknown' }}
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Users />
+          {{ plural(poll.votersCount ?? 0, 'vote') }}
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Clock />
+          {{ timeLeft(poll) }}
+        </span>
+        <span v-if="poll.allowMultiple" class="flex items-center gap-1.5">
+          <ListChecks />
+          Up to {{ poll.maxChoices }} choices
+        </span>
+        <span v-if="poll.createdAt" class="flex items-center gap-1.5">
+          <CalendarDays />
+          Created {{ formatDate(poll.createdAt) }}
+        </span>
+      </CardContent>
     </Card>
 
     <div v-if="polls.metadata.lastPage > 1" class="flex items-center justify-between">
