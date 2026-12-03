@@ -29,7 +29,7 @@ export default class PollPolicy extends BasePolicy {
     }
 
     if (poll.resultsVisibility === 'after_vote') {
-      return hasVoted
+      return hasVoted || !poll.isOpen
     }
 
     return false
