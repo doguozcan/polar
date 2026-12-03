@@ -15,5 +15,6 @@ declare module '@adonisjs/inertia/types' {
     'errors/NotFound': ExtractProps<(typeof import('../../inertia/pages/errors/NotFound.vue'))['default']>
     'errors/ServerError': ExtractProps<(typeof import('../../inertia/pages/errors/ServerError.vue'))['default']>
     'Home': ExtractProps<(typeof import('../../inertia/pages/Home.vue'))['default']>
+    'polls/Create': ExtractProps<(typeof import('../../inertia/pages/polls/Create.vue'))['default']>
   }
 }

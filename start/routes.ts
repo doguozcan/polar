@@ -27,6 +27,8 @@ router
   .group(() => {
     router.on('dashboard').renderInertia('Dashboard', {}).as('dashboard')
 
+    router.resource('polls', controllers.Polls).only(['create', 'store'])
+
     router.post('sign-out', [controllers.Session, 'destroy'])
   })
   .use(middleware.auth())
