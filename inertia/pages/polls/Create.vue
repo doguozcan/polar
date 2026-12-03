@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Form } from '@adonisjs/inertia/vue'
-import { Grip } from '@lucide/vue'
+import { type DateValue, getLocalTimeZone, today } from '@internationalized/date'
+import { ChevronDownIcon, Grip } from '@lucide/vue'
 import { useSortable } from '@vueuse/integrations/useSortable'
-import { ref, useTemplateRef } from 'vue'
+import { type Ref, ref, useTemplateRef } from 'vue'
 
 const MAX_OPTIONS = 100
 
@@ -23,6 +24,10 @@ function addOption() {
     options.value.push(createOption())
   }
 }
+
+const neverExpires = ref(true)
+const isCalendarOpen = ref(false)
+const closesAt = ref(today(getLocalTimeZone())) as Ref<DateValue>
 </script>
 
 <template>
@@ -121,7 +126,37 @@ function addOption() {
             </FieldDescription>
           </Field>
 
-          <FormField name="closesAt" label="Closes At" type="date" :error="errors.closesAt" />
+          <Field orientation="horizontal">
+            <Checkbox id="neverExpires" v-model="neverExpires" />
+            <FieldLabel for="neverExpires">Poll never expires</FieldLabel>
+          </Field>
+
+          <Field v-if="!neverExpires">
+            <FieldLabel for="closesAt">Closes At</FieldLabel>
+            <Popover v-model:open="isCalendarOpen">
+              <PopoverTrigger as-child>
+                <Button
+                  id="closesAt"
+                  type="button"
+                  variant="outline"
+                  class="justify-between font-normal"
+                >
+                  {{ closesAt.toDate(getLocalTimeZone()).toLocaleDateString() }}
+                  <ChevronDownIcon />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent class="w-auto overflow-hidden p-0" align="start">
+                <Calendar
+                  v-model="closesAt"
+                  prevent-deselect
+                  @update:model-value="isCalendarOpen = false"
+                />
+              </PopoverContent>
+            </Popover>
+            <FieldDescription v-if="errors.closesAt" class="text-destructive">
+              {{ errors.closesAt }}
+            </FieldDescription>
+          </Field>
 
           <Field>
             <Button :disabled="processing">Create</Button>
