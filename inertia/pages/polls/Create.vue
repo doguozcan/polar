@@ -55,11 +55,19 @@ const allowMultiple = ref(false)
 
           <Field>
             <FieldLabel for="resultsVisibility">Results Visibility</FieldLabel>
-            <select id="resultsVisibility" name="resultsVisibility">
-              <option value="public">Public</option>
-              <option value="after_vote">After vote</option>
-              <option value="owner">Owner</option>
-            </select>
+            <Select name="resultsVisibility" default-value="public">
+              <SelectTrigger id="resultsVisibility" class="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="public">Public</SelectItem>
+                <SelectItem value="after_vote">After vote</SelectItem>
+                <SelectItem value="owner">Owner</SelectItem>
+              </SelectContent>
+            </Select>
+            <FieldDescription v-if="errors.resultsVisibility" class="text-destructive">
+              {{ errors.resultsVisibility }}
+            </FieldDescription>
           </Field>
 
           <FormField name="closesAt" label="Closes At" type="date" :error="errors.closesAt" />
