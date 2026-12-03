@@ -68,6 +68,12 @@ const routes = {
     tokens: [[0,"polls"],[1,"id"],[0,"vote"]],
     types: placeholder as Registry['votes.store']['types'],
   },
+  'polls.close': {
+    methods: ["POST"],
+    pattern: '/polls/:id/close',
+    tokens: [[0,"polls"],[1,"id"],[0,"close"]],
+    types: placeholder as Registry['polls.close']['types'],
+  },
   'session.destroy': {
     methods: ["POST"],
     pattern: '/sign-out',

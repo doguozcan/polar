@@ -14,6 +14,7 @@ export type ScannedRoutes = {
     'polls.store': { paramsTuple?: []; params?: {} }
     'polls.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'votes.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'polls.close': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -37,6 +38,7 @@ export type ScannedRoutes = {
     'session.store': { paramsTuple?: []; params?: {} }
     'polls.store': { paramsTuple?: []; params?: {} }
     'votes.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'polls.close': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
 }

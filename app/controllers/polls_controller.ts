@@ -6,6 +6,7 @@ import PollTransformer from '#transformers/poll_transformer'
 import { createPollValidator } from '#validators/poll'
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
+import { DateTime } from 'luxon'
 
 export default class PollsController {
   async index({ inertia, request }: HttpContext) {
@@ -41,6 +42,7 @@ export default class PollsController {
     return inertia.render('polls/Show', {
       poll: PollTransformer.transform(poll),
       votedOptionIds: vote ? vote.choices.map((choice) => choice.id) : null,
+      canClose: await bouncer.with(PollPolicy).allows('close', poll),
       results: canViewResults
         ? {
             voters: Number(poll.$extras.votes_count),
@@ -83,5 +85,22 @@ export default class PollsController {
     session.flash('success', 'Your poll has been created successfully!')
 
     return response.redirect().toRoute('polls.index')
+  }
+
+  async close({ params, response, bouncer, session }: HttpContext) {
+    const poll = await Poll.findByOrFail('publicId', params.id)
+
+    if (await bouncer.with(PollPolicy).denies('close', poll)) {
+      session.flash('error', 'You cannot close this poll!')
+
+      return response.redirect().toRoute('polls.show', { id: poll.publicId })
+    }
+
+    poll.closedAt = DateTime.now()
+    await poll.save()
+
+    session.flash('success', 'The poll has been closed!')
+
+    return response.redirect().toRoute('polls.show', { id: poll.publicId })
   }
 }

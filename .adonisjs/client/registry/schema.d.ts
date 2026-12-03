@@ -138,6 +138,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/votes_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'polls.close': {
+    methods: ["POST"]
+    pattern: '/polls/:id/close'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/polls_controller').default['close']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/polls_controller').default['close']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/polls_controller').default['close']>>>
+    }
+  }
   'session.destroy': {
     methods: ["POST"]
     pattern: '/sign-out'

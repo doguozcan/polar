@@ -2,11 +2,12 @@
 import { type Data } from '@generated/data'
 import { Form } from '@adonisjs/inertia/vue'
 import { Head } from '@inertiajs/vue3'
-import { Check, Clock, Eye } from '@lucide/vue'
+import { Check, Clock, Eye, Lock } from '@lucide/vue'
 
 const props = defineProps<{
   poll: Data.Poll
   votedOptionIds: number[] | null
+  canClose: boolean
   results: { voters: number; totalVotes: number; votes: Record<number, number> } | null
 }>()
 
@@ -130,6 +131,33 @@ function formatDate(date: string) {
             <template v-else-if="poll.closesAt">Closes {{ formatDate(poll.closesAt) }}</template>
             <template v-else>Never expires</template>
           </Badge>
+
+          <AlertDialog v-if="canClose">
+            <AlertDialogTrigger as-child>
+              <Button variant="destructive" size="sm" class="ml-auto">
+                <Lock />
+                Close poll
+              </Button>
+            </AlertDialogTrigger>
+
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Close this poll?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Nobody will be able to vote anymore. This cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <Form v-slot="{ processing }" route="polls.close" :params="{ id: poll.publicId }">
+                  <Button variant="destructive" :disabled="processing" class="w-full">
+                    Approve
+                  </Button>
+                </Form>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </CardContent>
     </Card>
