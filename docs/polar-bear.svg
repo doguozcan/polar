@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="160" viewBox="0 0 256 160" role="img" aria-label="Polar bear">
+  <style>
+    .bear {
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+      font-size: 96px;
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: bear-wave 3s ease-in-out infinite;
+    }
+
+    .snowflake {
+      font-family: 'Segoe UI Symbol', 'DejaVu Sans', sans-serif;
+      fill: #8b949e;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: snow-fall linear infinite;
+    }
+
+    @keyframes bear-wave {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-4deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(4deg);
+      }
+    }
+
+    @keyframes snow-fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(176px) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bear,
+      .snowflake {
+        animation: none;
+      }
+      .snowflake {
+        opacity: 0.6;
+        transform: translateY(48px);
+      }
+    }
+  </style>
+
+  <text class="snowflake" x="20" y="0" font-size="14" style="animation-duration: 7s; animation-delay: 0s">❄︎</text>
+  <text class="snowflake" x="56" y="0" font-size="10" style="animation-duration: 9s; animation-delay: 2s">❄︎</text>
+  <text class="snowflake" x="92" y="0" font-size="18" style="animation-duration: 8s; animation-delay: 4s">❄︎</text>
+  <text class="snowflake" x="133" y="0" font-size="11" style="animation-duration: 10s; animation-delay: 1s">❄︎</text>
+  <text class="snowflake" x="169" y="0" font-size="16" style="animation-duration: 7.5s; animation-delay: 3s">❄︎</text>
+  <text class="snowflake" x="205" y="0" font-size="10" style="animation-duration: 9.5s; animation-delay: 5s">❄︎</text>
+  <text class="snowflake" x="235" y="0" font-size="13" style="animation-duration: 8.5s; animation-delay: 0.5s">❄︎</text>
+
+  <text class="bear" x="128" y="148" text-anchor="middle">🐻‍❄️</text>
+</svg>

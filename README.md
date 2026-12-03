@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/polar-bear.svg" alt="Polar bear" width="256" height="160">
+</p>
+
 # Polar
 
 Polar turns any question into a conversation. Ask it, invite people to weigh in, and watch the answers take shape, with clear results and a little celebration with every vote.
