@@ -68,6 +68,7 @@ declare module 'vue' {
     SelectValue: typeof import('./inertia/components/ui/select/SelectValue.vue')['default']
     Separator: typeof import('./inertia/components/ui/separator/Separator.vue')['default']
     Sonner: typeof import('./inertia/components/ui/sonner/Sonner.vue')['default']
+    Textarea: typeof import('./inertia/components/ui/textarea/Textarea.vue')['default']
     ThemeToggle: typeof import('./inertia/components/ThemeToggle.vue')['default']
     Toaster: typeof import('./inertia/components/Toaster.vue')['default']
   }

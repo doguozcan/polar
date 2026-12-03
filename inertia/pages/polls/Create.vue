@@ -17,12 +17,18 @@ const allowMultiple = ref(false)
         <FieldGroup>
           <FormField name="title" label="Title" type="text" :error="errors.title" required />
 
-          <FormField
-            name="description"
-            label="Description"
-            type="text"
-            :error="errors.description"
-          />
+          <Field>
+            <FieldLabel for="description">
+              <p>
+                Description
+                <span class="text-muted-foreground font-normal">(optional)</span>
+              </p>
+            </FieldLabel>
+            <Textarea id="description" name="description" />
+            <FieldDescription v-if="errors.description" class="text-destructive">
+              {{ errors.description }}
+            </FieldDescription>
+          </Field>
 
           <Field>
             <FieldLabel>Options</FieldLabel>
