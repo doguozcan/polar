@@ -1,5 +1,6 @@
 import { BaseTransformer } from '@adonisjs/core/transformers'
 import type Poll from '#models/poll'
+import PollOptionTransformer from '#transformers/poll_option_transformer'
 
 export default class PollTransformer extends BaseTransformer<Poll> {
   toObject() {
@@ -16,6 +17,7 @@ export default class PollTransformer extends BaseTransformer<Poll> {
         'createdAt',
       ]),
       isOpen: this.resource.isOpen,
+      options: PollOptionTransformer.transform(this.whenLoaded(this.resource.options)),
     }
   }
 }

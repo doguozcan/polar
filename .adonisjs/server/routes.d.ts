@@ -12,6 +12,7 @@ export type ScannedRoutes = {
     'polls.index': { paramsTuple?: []; params?: {} }
     'polls.create': { paramsTuple?: []; params?: {} }
     'polls.store': { paramsTuple?: []; params?: {} }
+    'polls.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -20,6 +21,7 @@ export type ScannedRoutes = {
     'session.create': { paramsTuple?: []; params?: {} }
     'polls.index': { paramsTuple?: []; params?: {} }
     'polls.create': { paramsTuple?: []; params?: {} }
+    'polls.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -27,6 +29,7 @@ export type ScannedRoutes = {
     'session.create': { paramsTuple?: []; params?: {} }
     'polls.index': { paramsTuple?: []; params?: {} }
     'polls.create': { paramsTuple?: []; params?: {} }
+    'polls.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
     'registration.store': { paramsTuple?: []; params?: {} }

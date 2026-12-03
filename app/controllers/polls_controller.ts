@@ -19,6 +19,15 @@ export default class PollsController {
     return inertia.render('polls/Create', {})
   }
 
+  async show({ inertia, params }: HttpContext) {
+    const poll = await Poll.query()
+      .where('publicId', params.id)
+      .preload('options', (query) => query.orderBy('position'))
+      .firstOrFail()
+
+    return inertia.render('polls/Show', { poll: PollTransformer.transform(poll) })
+  }
+
   async store({ request, response, auth, session }: HttpContext) {
     const { options, allowMultiple, maxChoices, ...payload } =
       await request.validateUsing(createPollValidator)

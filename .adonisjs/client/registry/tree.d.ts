@@ -16,5 +16,6 @@ export interface ApiDefinition {
     index: typeof routes['polls.index']
     create: typeof routes['polls.create']
     store: typeof routes['polls.store']
+    show: typeof routes['polls.show']
   }
 }

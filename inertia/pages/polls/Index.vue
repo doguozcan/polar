@@ -23,7 +23,11 @@ defineProps<{
 
     <Card v-for="poll in polls.data" :key="poll.publicId">
       <CardHeader>
-        <CardTitle>{{ poll.title }}</CardTitle>
+        <CardTitle>
+          <Link route="polls.show" :params="{ id: poll.publicId }" class="hover:underline">
+            {{ poll.title }}
+          </Link>
+        </CardTitle>
         <CardDescription v-if="poll.description">{{ poll.description }}</CardDescription>
         <CardAction>
           <Badge :variant="poll.isOpen ? 'default' : 'secondary'">
