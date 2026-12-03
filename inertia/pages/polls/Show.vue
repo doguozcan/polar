@@ -3,6 +3,8 @@ import { type Data } from '@generated/data'
 import { Form } from '@adonisjs/inertia/vue'
 import { Head } from '@inertiajs/vue3'
 import { Check, Clock, Eye, Lock, Trash2 } from '@lucide/vue'
+import { watch } from 'vue'
+import { celebrate } from '~/lib/confetti'
 
 const props = defineProps<{
   poll: Data.Poll
@@ -11,6 +13,15 @@ const props = defineProps<{
   canDelete: boolean
   results: { voters: number; totalVotes: number; votes: Record<number, number> } | null
 }>()
+
+watch(
+  () => props.votedOptionIds,
+  (votedOptionIds, previous) => {
+    if (votedOptionIds && !previous) {
+      celebrate()
+    }
+  }
+)
 
 function votes(optionId: number) {
   return props.results?.votes[optionId] ?? 0
