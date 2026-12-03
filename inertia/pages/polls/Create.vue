@@ -12,6 +12,7 @@ import {
 import { ChevronDownIcon, Grip } from '@lucide/vue'
 import { useSortable } from '@vueuse/integrations/useSortable'
 import { type Ref, computed, ref, useTemplateRef } from 'vue'
+import { Head } from '@inertiajs/vue3'
 
 const MAX_OPTIONS = 100
 
@@ -46,6 +47,8 @@ const closesAtIso = computed(() =>
 </script>
 
 <template>
+  <Head title="Create Poll" />
+
   <Card class="w-full max-w-lg mx-auto h-fit">
     <CardHeader>
       <CardTitle>Create a poll!</CardTitle>
