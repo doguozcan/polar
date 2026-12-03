@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3'
-import { Home, LayoutDashboard, LogOut, UserKey, UserPlus } from '@lucide/vue'
+import { Home, LogOut, UserKey, UserPlus } from '@lucide/vue'
 import { computed } from 'vue'
 
 const page = usePage()
@@ -16,11 +16,6 @@ const user = computed(() => page.props.user)
       </NavigationBarButton>
 
       <Separator v-if="user" orientation="vertical" />
-
-      <NavigationBarButton v-if="user" route="dashboard">
-        <LayoutDashboard />
-        Dashboard
-      </NavigationBarButton>
     </div>
 
     <div class="flex flex-1 justify-end space-x-2">

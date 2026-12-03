@@ -38,12 +38,6 @@ const routes = {
     tokens: [[0,"sign-in"]],
     types: placeholder as Registry['session.store']['types'],
   },
-  'dashboard': {
-    methods: ["GET","HEAD"],
-    pattern: '/dashboard',
-    tokens: [[0,"dashboard"]],
-    types: placeholder as Registry['dashboard']['types'],
-  },
   'polls.create': {
     methods: ["GET","HEAD"],
     pattern: '/polls/create',

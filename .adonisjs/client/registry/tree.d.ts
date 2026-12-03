@@ -12,7 +12,6 @@ export interface ApiDefinition {
     store: typeof routes['session.store']
     destroy: typeof routes['session.destroy']
   }
-  dashboard: typeof routes['dashboard']
   polls: {
     create: typeof routes['polls.create']
     store: typeof routes['polls.store']
