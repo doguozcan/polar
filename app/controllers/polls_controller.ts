@@ -19,8 +19,8 @@ export default class PollsController {
       const poll = await Poll.create(
         {
           ...payload,
-          allowMultiple,
-          maxChoices,
+          allowMultiple: allowMultiple ?? false,
+          maxChoices: allowMultiple ? maxChoices : null,
           userId: user.id,
         },
         { client: trx }
