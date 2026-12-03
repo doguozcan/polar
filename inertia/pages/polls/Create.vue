@@ -1,9 +1,28 @@
 <script setup lang="ts">
 import { Form } from '@adonisjs/inertia/vue'
-import { ref } from 'vue'
+import { Grip } from '@lucide/vue'
+import { useSortable } from '@vueuse/integrations/useSortable'
+import { ref, useTemplateRef } from 'vue'
 
-const optionsCount = ref(2)
+const MAX_OPTIONS = 100
+
+let nextOptionId = 0
+const createOption = () => ({ id: nextOptionId++, label: '' })
+
+const options = ref([createOption(), createOption()])
 const allowMultiple = ref(false)
+
+const optionsList = useTemplateRef<HTMLElement>('optionsList')
+useSortable(optionsList, options, {
+  handle: '[data-drag-handle]',
+  animation: 150,
+})
+
+function addOption() {
+  if (options.value.length < MAX_OPTIONS) {
+    options.value.push(createOption())
+  }
+}
 </script>
 
 <template>
@@ -32,17 +51,31 @@ const allowMultiple = ref(false)
 
           <Field>
             <FieldLabel>Options</FieldLabel>
-            <Input
-              v-for="index in optionsCount"
-              :key="index"
-              name="options[]"
-              type="text"
-              required
-            />
+            <div ref="optionsList" class="flex flex-col gap-2">
+              <div v-for="option in options" :key="option.id" class="flex gap-2">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  class="cursor-grab active:cursor-grabbing"
+                  data-drag-handle
+                >
+                  <Grip />
+                </Button>
+                <Input v-model="option.label" name="options[]" type="text" required />
+              </div>
+            </div>
             <FieldDescription v-if="errors.options" class="text-destructive">
               {{ errors.options }}
             </FieldDescription>
-            <Button type="button" variant="outline" @click="optionsCount++">Add option</Button>
+            <Button
+              type="button"
+              variant="outline"
+              :disabled="options.length == MAX_OPTIONS"
+              @click="addOption"
+            >
+              Add option
+            </Button>
           </Field>
 
           <Field orientation="horizontal">
@@ -57,7 +90,7 @@ const allowMultiple = ref(false)
               name="maxChoices"
               :default-value="2"
               :min="2"
-              :max="optionsCount"
+              :max="options.length"
               required
             >
               <NumberFieldContent>
