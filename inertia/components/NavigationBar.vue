@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3'
-import { Home, ListChecks, ListPlus, LogOut, UserKey, UserPlus } from '@lucide/vue'
+import { ListChecks, ListPlus, LogOut, UserKey, UserPlus } from '@lucide/vue'
 import { computed } from 'vue'
 
 const page = usePage()
@@ -10,10 +10,7 @@ const user = computed(() => page.props.user)
 <template>
   <nav class="sticky top-0 z-50 flex p-4 border-b bg-background">
     <div class="flex gap-2">
-      <NavigationBarButton route="home">
-        <Home />
-        VISA
-      </NavigationBarButton>
+      <NavigationBarButton route="home">🐻‍❄️ Polar</NavigationBarButton>
 
       <Separator v-if="user" orientation="vertical" />
 
