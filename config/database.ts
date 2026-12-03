@@ -39,6 +39,10 @@ const dbConfig = defineConfig({
         paths: ['database/migrations'],
       },
 
+      seeders: {
+        paths: ['database/seeders/main'],
+      },
+
       schemaGeneration: {
         enabled: true,
         rulesPaths: ['./database/schema_rules.js'],
