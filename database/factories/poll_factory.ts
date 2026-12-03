@@ -2,6 +2,7 @@ import factory from '@adonisjs/lucid/factories'
 import Poll from '#models/poll'
 import { UserFactory } from '#database/factories/user_factory'
 import { PollOptionFactory } from '#database/factories/poll_option_factory'
+import { VoteFactory } from '#database/factories/vote_factory'
 import { DateTime } from 'luxon'
 
 export const PollFactory = factory
@@ -28,4 +29,5 @@ export const PollFactory = factory
   })
   .relation('user', () => UserFactory)
   .relation('options', () => PollOptionFactory)
+  .relation('votes', () => VoteFactory)
   .build()
