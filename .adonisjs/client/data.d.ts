@@ -6,10 +6,20 @@
 /// <reference path="./manifest.d.ts" />
 import type { InferData, InferVariants } from '@adonisjs/core/types/transformers'
 import type { InferSharedProps, InferFlashData } from '@adonisjs/inertia/types'
+import type PollOptionTransformer from '#transformers/poll_option_transformer'
+import type PollTransformer from '#transformers/poll_transformer'
 import type UserTransformer from '#transformers/user_transformer'
 import type InertiaMiddleware from '#middleware/inertia_middleware'
 
 export namespace Data {
+  export type PollOption = InferData<PollOptionTransformer>
+  export namespace PollOption {
+    export type Variants = InferVariants<PollOptionTransformer>
+  }
+  export type Poll = InferData<PollTransformer>
+  export namespace Poll {
+    export type Variants = InferVariants<PollTransformer>
+  }
   export type User = InferData<UserTransformer>
   export namespace User {
     export type Variants = InferVariants<UserTransformer>
