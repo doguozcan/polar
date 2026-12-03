@@ -13,6 +13,7 @@ export type ScannedRoutes = {
     'polls.create': { paramsTuple?: []; params?: {} }
     'polls.store': { paramsTuple?: []; params?: {} }
     'polls.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'polls.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'votes.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'polls.close': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
@@ -40,6 +41,9 @@ export type ScannedRoutes = {
     'votes.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'polls.close': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
+  }
+  DELETE: {
+    'polls.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

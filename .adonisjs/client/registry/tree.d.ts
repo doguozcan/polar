@@ -17,6 +17,7 @@ export interface ApiDefinition {
     create: typeof routes['polls.create']
     store: typeof routes['polls.store']
     show: typeof routes['polls.show']
+    destroy: typeof routes['polls.destroy']
     close: typeof routes['polls.close']
   }
   votes: {

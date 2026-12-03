@@ -2,12 +2,13 @@
 import { type Data } from '@generated/data'
 import { Form } from '@adonisjs/inertia/vue'
 import { Head } from '@inertiajs/vue3'
-import { Check, Clock, Eye, Lock } from '@lucide/vue'
+import { Check, Clock, Eye, Lock, Trash2 } from '@lucide/vue'
 
 const props = defineProps<{
   poll: Data.Poll
   votedOptionIds: number[] | null
   canClose: boolean
+  canDelete: boolean
   results: { voters: number; totalVotes: number; votes: Record<number, number> } | null
 }>()
 
@@ -132,32 +133,66 @@ function formatDate(date: string) {
             <template v-else>Never expires</template>
           </Badge>
 
-          <AlertDialog v-if="canClose">
-            <AlertDialogTrigger as-child>
-              <Button variant="destructive" size="sm" class="ml-auto">
-                <Lock />
-                Close poll
-              </Button>
-            </AlertDialogTrigger>
+          <div v-if="canClose || canDelete" class="ml-auto flex gap-2">
+            <AlertDialog v-if="canClose">
+              <AlertDialogTrigger as-child>
+                <Button variant="destructive" size="sm">
+                  <Lock />
+                  Close poll
+                </Button>
+              </AlertDialogTrigger>
 
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Close this poll?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  Nobody will be able to vote anymore. This cannot be undone.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Close this poll?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Nobody will be able to vote anymore. This cannot be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
 
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <Form v-slot="{ processing }" route="polls.close" :params="{ id: poll.publicId }">
-                  <Button variant="destructive" :disabled="processing" class="w-full">
-                    Approve
-                  </Button>
-                </Form>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <Form v-slot="{ processing }" route="polls.close" :params="{ id: poll.publicId }">
+                    <Button variant="destructive" :disabled="processing" class="w-full">
+                      Close poll
+                    </Button>
+                  </Form>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+
+            <AlertDialog v-if="canDelete">
+              <AlertDialogTrigger as-child>
+                <Button variant="outline" size="sm">
+                  <Trash2 />
+                  Delete poll
+                </Button>
+              </AlertDialogTrigger>
+
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Delete this poll?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    The poll, its options and all of its votes will be permanently deleted. This
+                    cannot be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <Form
+                    v-slot="{ processing }"
+                    route="polls.destroy"
+                    :params="{ id: poll.publicId }"
+                  >
+                    <Button variant="destructive" :disabled="processing" class="w-full">
+                      Delete poll
+                    </Button>
+                  </Form>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
         </div>
       </CardContent>
     </Card>

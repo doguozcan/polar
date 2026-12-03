@@ -43,6 +43,7 @@ export default class PollsController {
       poll: PollTransformer.transform(poll),
       votedOptionIds: vote ? vote.choices.map((choice) => choice.id) : null,
       canClose: await bouncer.with(PollPolicy).allows('close', poll),
+      canDelete: await bouncer.with(PollPolicy).allows('delete', poll),
       results: canViewResults
         ? {
             voters: Number(poll.$extras.votes_count),
@@ -102,5 +103,21 @@ export default class PollsController {
     session.flash('success', 'The poll has been closed!')
 
     return response.redirect().toRoute('polls.show', { id: poll.publicId })
+  }
+
+  async destroy({ params, response, bouncer, session }: HttpContext) {
+    const poll = await Poll.findByOrFail('publicId', params.id)
+
+    if (await bouncer.with(PollPolicy).denies('delete', poll)) {
+      session.flash('error', 'You cannot delete this poll!')
+
+      return response.redirect().toRoute('polls.show', { id: poll.publicId })
+    }
+
+    await poll.delete()
+
+    session.flash('success', 'The poll has been deleted successfully!')
+
+    return response.redirect().toRoute('polls.index')
   }
 }
