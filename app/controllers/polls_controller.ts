@@ -9,12 +9,18 @@ import db from '@adonisjs/lucid/services/db'
 import { DateTime } from 'luxon'
 
 export default class PollsController {
-  async index({ inertia, request }: HttpContext) {
+  async index({ inertia, request, auth }: HttpContext) {
     const page = request.input('page', 1)
-    const polls = await Poll.query().orderBy('createdAt', 'desc').paginate(page, 5)
+    const filter = request.input('filter') === 'mine' ? 'mine' : 'all'
+
+    const polls = await Poll.query()
+      .if(filter === 'mine', (query) => query.where('userId', auth.getUserOrFail().id))
+      .orderBy('createdAt', 'desc')
+      .paginate(page, 5)
 
     return inertia.render('polls/Index', {
       polls: PollTransformer.paginate(polls.all(), polls.getMeta()),
+      filter,
     })
   }
 
