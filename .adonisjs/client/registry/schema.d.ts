@@ -125,6 +125,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/polls_controller').default['show']>>>
     }
   }
+  'votes.store': {
+    methods: ["POST"]
+    pattern: '/polls/:id/vote'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/vote').voteValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/vote').voteValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/votes_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/votes_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/votes_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'session.destroy': {
     methods: ["POST"]
     pattern: '/sign-out'

@@ -1,14 +1,33 @@
 <script setup lang="ts">
 import { type Data } from '@generated/data'
+import { Form } from '@adonisjs/inertia/vue'
 import { Head } from '@inertiajs/vue3'
-import { Clock, Eye } from '@lucide/vue'
+import { Check, Clock, Eye } from '@lucide/vue'
 
-const props = defineProps<{ poll: Data.Poll }>()
+const props = defineProps<{
+  poll: Data.Poll
+  votedOptionIds: number[] | null
+  results: { voters: number; totalVotes: number; votes: Record<number, number> } | null
+}>()
+
+function votes(optionId: number) {
+  return props.results?.votes[optionId] ?? 0
+}
+
+function percentage(optionId: number) {
+  if (!props.results) {
+    return undefined
+  }
+
+  return props.results.totalVotes
+    ? Math.round((votes(optionId) / props.results.totalVotes) * 100)
+    : 0
+}
 
 const visibilityLabels = {
-  public: 'Public results',
-  after_vote: 'Results after voting',
-  owner: 'Results for owner only',
+  public: 'Results are public.',
+  after_vote: 'Result will be revealed after voting.',
+  owner: 'Results are available only to the poll owner.',
 }
 
 function formatDate(date: string) {
@@ -42,11 +61,61 @@ function formatDate(date: string) {
           Choose up to {{ poll.maxChoices }} options.
         </p>
 
-        <ol class="flex flex-col gap-2">
-          <li v-for="option in poll.options" :key="option.id" class="rounded-md border px-4 py-2">
-            {{ option.label }}
-          </li>
-        </ol>
+        <Form
+          v-if="poll.isOpen && !votedOptionIds"
+          v-slot="{ processing, errors }"
+          route="votes.store"
+          :params="{ id: poll.publicId }"
+          class="flex flex-col gap-2"
+        >
+          <template v-if="poll.allowMultiple">
+            <PollOptionRow
+              v-for="option in poll.options"
+              :key="option.id"
+              :label="option.label"
+              :votes="votes(option.id)"
+              :percentage="percentage(option.id)"
+            >
+              <Checkbox name="choices[]" :value="option.id" />
+            </PollOptionRow>
+          </template>
+
+          <RadioGroup v-else name="choices[]" class="gap-2">
+            <PollOptionRow
+              v-for="option in poll.options"
+              :key="option.id"
+              :label="option.label"
+              :votes="votes(option.id)"
+              :percentage="percentage(option.id)"
+            >
+              <RadioGroupItem :value="option.id" />
+            </PollOptionRow>
+          </RadioGroup>
+
+          <p v-if="errors.choices ?? errors['choices.0']" class="text-sm text-destructive">
+            {{ errors.choices ?? errors['choices.0'] }}
+          </p>
+
+          <Button :disabled="processing">Vote</Button>
+        </Form>
+
+        <template v-else>
+          <PollOptionRow
+            v-for="option in poll.options"
+            :key="option.id"
+            :label="option.label"
+            :votes="votes(option.id)"
+            :percentage="percentage(option.id)"
+          >
+            <Check v-if="votedOptionIds?.includes(option.id)" class="size-4" />
+          </PollOptionRow>
+
+          <p v-if="votedOptionIds" class="text-sm text-muted-foreground">You voted on this poll.</p>
+        </template>
+
+        <p v-if="results" class="text-sm text-muted-foreground">
+          {{ results.voters }} {{ results.voters === 1 ? 'person' : 'people' }} voted.
+        </p>
 
         <Separator class="my-4" />
 

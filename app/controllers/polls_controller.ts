@@ -1,5 +1,7 @@
 import Poll from '#models/poll'
 import PollOption from '#models/poll_option'
+import Vote from '#models/vote'
+import PollPolicy from '#policies/poll_policy'
 import PollTransformer from '#transformers/poll_transformer'
 import { createPollValidator } from '#validators/poll'
 import type { HttpContext } from '@adonisjs/core/http'
@@ -19,13 +21,36 @@ export default class PollsController {
     return inertia.render('polls/Create', {})
   }
 
-  async show({ inertia, params }: HttpContext) {
+  async show({ inertia, params, auth, bouncer }: HttpContext) {
     const poll = await Poll.query()
       .where('publicId', params.id)
-      .preload('options', (query) => query.orderBy('position'))
+      .withCount('votes')
+      .preload('options', (query) => query.orderBy('position').withCount('votes'))
       .firstOrFail()
 
-    return inertia.render('polls/Show', { poll: PollTransformer.transform(poll) })
+    const vote = await Vote.query()
+      .where('pollId', poll.id)
+      .where('userId', auth.getUserOrFail().id)
+      .preload('choices')
+      .first()
+
+    const canViewResults = await bouncer.with(PollPolicy).allows('viewResults', poll, !!vote)
+
+    const optionVotes = poll.options.map((option) => Number(option.$extras.votes_count))
+
+    return inertia.render('polls/Show', {
+      poll: PollTransformer.transform(poll),
+      votedOptionIds: vote ? vote.choices.map((choice) => choice.id) : null,
+      results: canViewResults
+        ? {
+            voters: Number(poll.$extras.votes_count),
+            totalVotes: optionVotes.reduce((total, count) => total + count, 0),
+            votes: Object.fromEntries(
+              poll.options.map((option, index) => [option.id, optionVotes[index]])
+            ),
+          }
+        : null,
+    })
   }
 
   async store({ request, response, auth, session }: HttpContext) {

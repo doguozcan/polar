@@ -7,4 +7,5 @@ export const controllers = {
   Polls: () => import('#controllers/polls_controller'),
   Registration: () => import('#controllers/registration_controller'),
   Session: () => import('#controllers/session_controller'),
+  Votes: () => import('#controllers/votes_controller'),
 }
