@@ -14,7 +14,12 @@ export default class DetectUserLocaleMiddleware {
    */
   static {
     RequestValidator.messagesProvider = (ctx) => {
-      return ctx.i18n.createMessagesProvider()
+      const provider = ctx.i18n.createMessagesProvider()
+
+      return {
+        getMessage: (message, rule, field, args) =>
+          provider.getMessage(message, rule, field, args && { ...args }),
+      }
     }
   }
 
