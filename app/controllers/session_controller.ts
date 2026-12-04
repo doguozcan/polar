@@ -7,22 +7,22 @@ export default class SessionController {
     return inertia.render('auth/SignIn', {})
   }
 
-  async store({ request, auth, response, session }: HttpContext) {
+  async store({ request, auth, response, session, i18n }: HttpContext) {
     const { email, password } = await request.validateUsing(signInValidator)
 
     const user = await User.verifyCredentials(email, password)
 
     await auth.use('web').login(user, !!request.input('rememberMe'))
 
-    session.flash('success', "You've signed in successfully!")
+    session.flash('success', i18n.t('flash.signedIn'))
 
     return response.redirect().toIntendedRoute('home')
   }
 
-  async destroy({ auth, response, session }: HttpContext) {
+  async destroy({ auth, response, session, i18n }: HttpContext) {
     await auth.use('web').logout()
 
-    session.flash('success', "You've signed out successfully!")
+    session.flash('success', i18n.t('flash.signedOut'))
 
     return response.redirect().toRoute('home')
   }

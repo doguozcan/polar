@@ -1,0 +1,4 @@
+{
+  "E_INVALID_CREDENTIALS": "Invalid user credentials",
+  "E_TOO_MANY_REQUESTS": "Too many requests. Please try again later."
+}

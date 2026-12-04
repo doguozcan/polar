@@ -1,6 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import type { NextFn } from '@adonisjs/core/types/http'
 import UserTransformer from '#transformers/user_transformer'
+import i18nManager from '@adonisjs/i18n/services/main'
 import BaseInertiaMiddleware from '@adonisjs/inertia/inertia_middleware'
 
 export default class InertiaMiddleware extends BaseInertiaMiddleware {
@@ -13,7 +14,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
      * In that case, we must always assume that HttpContext is not fully hydrated
      * with all the properties
      */
-    const { auth } = ctx as Partial<HttpContext>
+    const { auth, i18n } = ctx as Partial<HttpContext>
 
     /**
      * Data shared with all Inertia pages. Make sure you are using
@@ -22,7 +23,17 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
     return {
       errors: ctx.inertia.always(this.getValidationErrors(ctx)),
       user: ctx.inertia.always(auth?.user ? UserTransformer.transform(auth.user) : undefined),
+      locale: i18n?.locale ?? i18nManager.defaultLocale,
+      translations: this.getUiTranslations(i18n?.locale ?? i18nManager.defaultLocale),
     }
+  }
+
+  protected getUiTranslations(locale: string) {
+    return Object.fromEntries(
+      Object.entries(i18nManager.getTranslationsFor(locale)).filter(([key]) =>
+        key.startsWith('ui.')
+      )
+    )
   }
 
   flash(ctx: HttpContext) {

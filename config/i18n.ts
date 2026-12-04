@@ -3,6 +3,7 @@ import { defineConfig, formatters, loaders } from '@adonisjs/i18n'
 
 const i18nConfig = defineConfig({
   defaultLocale: 'en',
+  supportedLocales: ['en', 'tr'],
   formatter: formatters.icu(),
 
   loaders: [

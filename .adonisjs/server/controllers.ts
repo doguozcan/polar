@@ -8,4 +8,5 @@ export const controllers = {
   Registration: () => import('#controllers/registration_controller'),
   Session: () => import('#controllers/session_controller'),
   Votes: () => import('#controllers/votes_controller'),
+  Locale: () => import('#controllers/locale_controller'),
 }

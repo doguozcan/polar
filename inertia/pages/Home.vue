@@ -3,9 +3,11 @@ import { Link } from '@adonisjs/inertia/vue'
 import { Head, usePage } from '@inertiajs/vue3'
 import { CalendarClock, Eye, ListChecks, Vote } from '@lucide/vue'
 import { computed } from 'vue'
+import { useI18n } from '~/lib/i18n'
 
 const page = usePage()
 const user = computed(() => page.props.user)
+const { t } = useI18n()
 
 const year = new Date().getFullYear()
 
@@ -19,32 +21,22 @@ const snowflakes = [
   { left: '92%', size: '0.8rem', duration: '8.5s', delay: '0.5s' },
 ]
 
-const features = [
-  {
-    title: 'Create polls',
-    icon: ListChecks,
-    description: 'Add up to 100 options, drag them into order and allow one or more choices.',
-  },
-  {
-    title: 'Vote once',
-    icon: Vote,
-    description: 'Every account gets a single vote per poll, so results stay fair.',
-  },
-  {
-    title: 'Control results',
-    icon: Eye,
-    description: 'Show results to everyone, only after voting, or keep them to yourself.',
-  },
-  {
-    title: 'Set a deadline',
-    icon: CalendarClock,
-    description: 'Close a poll at a date and time you choose, or keep it open forever.',
-  },
-]
+const features = computed(() =>
+  [
+    { key: 'create', icon: ListChecks },
+    { key: 'vote', icon: Vote },
+    { key: 'results', icon: Eye },
+    { key: 'deadline', icon: CalendarClock },
+  ].map(({ key, icon }) => ({
+    icon,
+    title: t(`home.features.${key}.title`),
+    description: t(`home.features.${key}.description`),
+  }))
+)
 </script>
 
 <template>
-  <Head title="Home" />
+  <Head :title="t('home.title')" />
 
   <div class="w-full max-w-5xl mx-auto flex flex-col gap-12 py-12">
     <section class="flex flex-col items-center text-center gap-6">
@@ -66,30 +58,30 @@ const features = [
         <span class="bear absolute inset-x-0 bottom-2 text-8xl">🐻‍❄️</span>
       </div>
 
-      <Badge variant="secondary">Polls made simple</Badge>
+      <Badge variant="secondary">{{ t('home.badge') }}</Badge>
 
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">Ask anything with Polar</h1>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">{{ t('home.heading') }}</h1>
 
       <p class="max-w-xl text-lg text-muted-foreground">
-        Create a poll in seconds, share it, and watch the votes come in.
+        {{ t('home.subheading') }}
       </p>
 
       <div class="flex gap-2">
         <template v-if="user">
           <Button as-child>
-            <Link route="polls.create">Create a poll</Link>
+            <Link route="polls.create">{{ t('home.createPoll') }}</Link>
           </Button>
           <Button as-child variant="outline">
-            <Link route="polls.index">Browse polls</Link>
+            <Link route="polls.index">{{ t('home.browsePolls') }}</Link>
           </Button>
         </template>
 
         <template v-else>
           <Button as-child>
-            <Link route="registration.create">Get started</Link>
+            <Link route="registration.create">{{ t('home.getStarted') }}</Link>
           </Button>
           <Button as-child variant="outline">
-            <Link route="session.create">Sign in</Link>
+            <Link route="session.create">{{ t('home.signIn') }}</Link>
           </Button>
         </template>
       </div>
@@ -120,7 +112,7 @@ const features = [
       <Button as-child variant="ghost" size="sm">
         <a href="https://github.com/doguozcan/polar" target="_blank" rel="noopener noreferrer">
           <GitHub />
-          View the source code
+          {{ t('home.viewSource') }}
         </a>
       </Button>
     </footer>

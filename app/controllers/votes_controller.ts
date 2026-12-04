@@ -6,7 +6,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 
 export default class VotesController {
-  async store({ params, request, response, auth, bouncer, session }: HttpContext) {
+  async store({ params, request, response, auth, bouncer, session, i18n }: HttpContext) {
     const poll = await Poll.query().where('publicId', params.id).preload('options').firstOrFail()
 
     await bouncer.with(PollPolicy).authorize('vote', poll)
@@ -23,7 +23,7 @@ export default class VotesController {
     const hasVoted = await Vote.query().where('pollId', poll.id).where('userId', user.id).first()
 
     if (hasVoted) {
-      session.flash('error', 'You have already voted on this poll!')
+      session.flash('error', i18n.t('flash.alreadyVoted'))
 
       return response.redirect().toRoute('polls.show', { id: poll.publicId })
     }
@@ -34,7 +34,7 @@ export default class VotesController {
       await vote.related('choices').attach(choices)
     })
 
-    session.flash('success', 'Your vote has been recorded!')
+    session.flash('success', i18n.t('flash.voteRecorded'))
 
     return response.redirect().toRoute('polls.show', { id: poll.publicId })
   }

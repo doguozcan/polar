@@ -13,6 +13,9 @@ import { ChevronDownIcon, Grip } from '@lucide/vue'
 import { useSortable } from '@vueuse/integrations/useSortable'
 import { type Ref, computed, ref, useTemplateRef } from 'vue'
 import { Head } from '@inertiajs/vue3'
+import { useI18n } from '~/lib/i18n'
+
+const { t, formatDate } = useI18n()
 
 const MAX_OPTIONS = 100
 
@@ -47,23 +50,31 @@ const closesAtIso = computed(() =>
 </script>
 
 <template>
-  <Head title="Create Poll" />
+  <Head :title="t('polls.create.title')" />
 
   <Card class="w-full max-w-lg mx-auto h-fit">
     <CardHeader>
-      <CardTitle>Create a poll!</CardTitle>
-      <CardDescription>Set up a question and give people options to choose from.</CardDescription>
+      <CardTitle>{{ t('polls.create.heading') }}</CardTitle>
+      <CardDescription>{{ t('polls.create.description') }}</CardDescription>
     </CardHeader>
     <CardContent>
       <Form v-slot="{ processing, errors }" route="polls.store">
         <FieldGroup>
-          <FormField name="title" label="Title" type="text" :error="errors.title" required />
+          <FormField
+            name="title"
+            :label="t('polls.create.titleLabel')"
+            type="text"
+            :error="errors.title"
+            required
+          />
 
           <Field>
             <FieldLabel for="description">
               <p>
-                Description
-                <span class="text-muted-foreground font-normal">(optional)</span>
+                {{ t('polls.create.descriptionLabel') }}
+                <span class="text-muted-foreground font-normal">
+                  {{ t('polls.create.optional') }}
+                </span>
               </p>
             </FieldLabel>
             <Textarea id="description" name="description" />
@@ -73,7 +84,7 @@ const closesAtIso = computed(() =>
           </Field>
 
           <Field>
-            <FieldLabel>Options</FieldLabel>
+            <FieldLabel>{{ t('polls.create.options') }}</FieldLabel>
             <div ref="optionsList" class="flex flex-col gap-2">
               <div v-for="option in options" :key="option.id" class="flex gap-2">
                 <Button
@@ -97,17 +108,17 @@ const closesAtIso = computed(() =>
               :disabled="options.length == MAX_OPTIONS"
               @click="addOption"
             >
-              Add option
+              {{ t('polls.create.addOption') }}
             </Button>
           </Field>
 
           <Field orientation="horizontal">
             <Checkbox id="allowMultiple" v-model="allowMultiple" name="allowMultiple" />
-            <FieldLabel for="allowMultiple">Allow multiple choices</FieldLabel>
+            <FieldLabel for="allowMultiple">{{ t('polls.create.allowMultiple') }}</FieldLabel>
           </Field>
 
           <Field v-if="allowMultiple">
-            <FieldLabel for="maxChoices">Maximum Choices</FieldLabel>
+            <FieldLabel for="maxChoices">{{ t('polls.create.maxChoices') }}</FieldLabel>
             <NumberField
               id="maxChoices"
               name="maxChoices"
@@ -128,15 +139,19 @@ const closesAtIso = computed(() =>
           </Field>
 
           <Field>
-            <FieldLabel for="resultsVisibility">Results Visibility</FieldLabel>
+            <FieldLabel for="resultsVisibility">
+              {{ t('polls.create.resultsVisibility') }}
+            </FieldLabel>
             <Select name="resultsVisibility" default-value="public">
               <SelectTrigger id="resultsVisibility" class="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="public">Public</SelectItem>
-                <SelectItem value="after_vote">After vote</SelectItem>
-                <SelectItem value="owner">Owner</SelectItem>
+                <SelectItem value="public">{{ t('polls.create.visibility.public') }}</SelectItem>
+                <SelectItem value="after_vote">
+                  {{ t('polls.create.visibility.after_vote') }}
+                </SelectItem>
+                <SelectItem value="owner">{{ t('polls.create.visibility.owner') }}</SelectItem>
               </SelectContent>
             </Select>
             <FieldDescription v-if="errors.resultsVisibility" class="text-destructive">
@@ -146,11 +161,11 @@ const closesAtIso = computed(() =>
 
           <Field orientation="horizontal">
             <Checkbox id="neverExpires" v-model="neverExpires" />
-            <FieldLabel for="neverExpires">Poll never expires</FieldLabel>
+            <FieldLabel for="neverExpires">{{ t('polls.create.neverExpires') }}</FieldLabel>
           </Field>
 
           <Field v-if="!neverExpires">
-            <FieldLabel for="closesAt">Closes At</FieldLabel>
+            <FieldLabel for="closesAt">{{ t('polls.create.closesAt') }}</FieldLabel>
             <div class="flex gap-2">
               <Popover v-model:open="isCalendarOpen">
                 <PopoverTrigger as-child>
@@ -160,11 +175,7 @@ const closesAtIso = computed(() =>
                     variant="outline"
                     class="flex-1 justify-between font-normal"
                   >
-                    {{
-                      closesAt
-                        .toDate(getLocalTimeZone())
-                        .toLocaleDateString('en-US', { dateStyle: 'full' })
-                    }}
+                    {{ formatDate(closesAt.toDate(getLocalTimeZone()), { dateStyle: 'full' }) }}
                     <ChevronDownIcon />
                   </Button>
                 </PopoverTrigger>
@@ -181,7 +192,7 @@ const closesAtIso = computed(() =>
                 v-model="closesAtTime"
                 type="time"
                 step="1"
-                aria-label="Closing time"
+                :aria-label="t('polls.create.closingTime')"
                 class="w-32"
               />
             </div>
@@ -192,7 +203,7 @@ const closesAtIso = computed(() =>
           </Field>
 
           <Field>
-            <Button :disabled="processing">Create</Button>
+            <Button :disabled="processing">{{ t('polls.create.submit') }}</Button>
           </Field>
         </FieldGroup>
       </Form>

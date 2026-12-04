@@ -13,6 +13,8 @@ import router from '@adonisjs/core/services/router'
 
 router.on('/').renderInertia('Home', {}).as('home')
 
+router.post('locale', [controllers.Locale, 'update'])
+
 router
   .group(() => {
     router.get('sign-up', [controllers.Registration, 'create'])

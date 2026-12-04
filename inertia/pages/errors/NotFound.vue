@@ -1,9 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from '~/lib/i18n'
+
+const { t } = useI18n()
+</script>
+
 <template>
   <p class="text-6xl font-bold tracking-tight">404</p>
 
-  <h1 class="text-xl font-semibold">Page not found</h1>
+  <h1 class="text-xl font-semibold">{{ t('errors.notFound.title') }}</h1>
 
   <p class="max-w-md text-muted-foreground">
-    The page you are looking for does not exist or has been moved.
+    {{ t('errors.notFound.description') }}
   </p>
 </template>

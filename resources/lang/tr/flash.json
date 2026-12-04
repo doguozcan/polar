@@ -1,0 +1,12 @@
+{
+  "signedIn": "Başarıyla giriş yaptın!",
+  "signedOut": "Başarıyla çıkış yaptın!",
+  "signedUp": "Başarıyla kayıt oldun!",
+  "alreadyVoted": "Bu ankette zaten oy kullandın!",
+  "voteRecorded": "Oyun kaydedildi!",
+  "pollCreated": "Anketin başarıyla oluşturuldu!",
+  "cannotClose": "Bu anketi kapatamazsın!",
+  "pollClosed": "Anket kapatıldı!",
+  "cannotDelete": "Bu anketi silemezsin!",
+  "pollDeleted": "Anket başarıyla silindi!"
+}

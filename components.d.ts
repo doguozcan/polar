@@ -59,6 +59,7 @@ declare module 'vue' {
     GitHub: typeof import('./inertia/components/icons/GitHub.vue')['default']
     Input: typeof import('./inertia/components/ui/input/Input.vue')['default']
     Label: typeof import('./inertia/components/ui/label/Label.vue')['default']
+    LocaleSelect: typeof import('./inertia/components/LocaleSelect.vue')['default']
     MainContent: typeof import('./inertia/components/MainContent.vue')['default']
     NativeSelect: typeof import('./inertia/components/ui/native-select/NativeSelect.vue')['default']
     NativeSelectOptGroup: typeof import('./inertia/components/ui/native-select/NativeSelectOptGroup.vue')['default']

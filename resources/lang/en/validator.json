@@ -1,0 +1,28 @@
+{
+  "shared": {
+    "fields": {
+      "fullName": "full name",
+      "email": "email",
+      "password": "password",
+      "passwordConfirmation": "password confirmation",
+      "title": "title",
+      "description": "description",
+      "options": "options",
+      "maxChoices": "maximum choices",
+      "resultsVisibility": "results visibility",
+      "closesAt": "closing date",
+      "choices": "choices"
+    },
+    "messages": {
+      "notGreaterThanOptionsLength": "The {field} field must not be greater than the number of options which is {max}.",
+      "belongsToPoll": "The selected option does not belong to this poll.",
+      "maxChoicesExceeded": "You can choose up to {max} options.",
+      "choices": {
+        "required": "Please choose an option.",
+        "*": {
+          "required": "Please choose an option."
+        }
+      }
+    }
+  }
+}

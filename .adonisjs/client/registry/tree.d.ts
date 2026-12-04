@@ -3,6 +3,9 @@ import type { routes } from './index.ts'
 
 export interface ApiDefinition {
   home: typeof routes['home']
+  locale: {
+    update: typeof routes['locale.update']
+  }
   registration: {
     create: typeof routes['registration.create']
     store: typeof routes['registration.store']

@@ -1,32 +1,45 @@
 <script setup lang="ts">
 import { Form, Link } from '@adonisjs/inertia/vue'
+import { Head } from '@inertiajs/vue3'
+import { useI18n } from '~/lib/i18n'
+
+const { t } = useI18n()
 </script>
 
 <template>
+  <Head :title="t('auth.signIn.title')" />
+
   <Card class="w-full max-w-lg mx-auto h-fit">
     <CardHeader>
-      <CardTitle>Welcome Back!</CardTitle>
-      <CardDescription>Enter your credentials to access your account.</CardDescription>
+      <CardTitle>{{ t('auth.signIn.heading') }}</CardTitle>
+      <CardDescription>{{ t('auth.signIn.description') }}</CardDescription>
     </CardHeader>
     <CardContent>
       <Form v-slot="{ processing, errors }" route="session.store">
         <FieldGroup>
-          <FormField name="email" label="Email" type="text" :error="errors.email" required />
+          <FormField
+            name="email"
+            :label="t('auth.email')"
+            type="text"
+            :error="errors.email"
+            required
+          />
           <FormField
             name="password"
-            label="Password"
+            :label="t('auth.password')"
             type="password"
             :error="errors.password"
             required
           />
           <Field orientation="horizontal">
             <Checkbox id="rememberMe" name="rememberMe" :default-value="true" />
-            <FieldLabel for="rememberMe">Remember me</FieldLabel>
+            <FieldLabel for="rememberMe">{{ t('auth.signIn.rememberMe') }}</FieldLabel>
           </Field>
           <Field>
-            <Button :disabled="processing">Sign In</Button>
+            <Button :disabled="processing">{{ t('auth.signIn.submit') }}</Button>
             <FieldDescription class="text-center">
-              Don't have an account? <Link route="registration.create">Sign up!</Link>
+              {{ t('auth.signIn.noAccount') }}
+              <Link route="registration.create">{{ t('auth.signIn.signUpLink') }}</Link>
             </FieldDescription>
           </Field>
         </FieldGroup>

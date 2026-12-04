@@ -7,14 +7,14 @@ export default class RegistrationController {
     return inertia.render('auth/SignUp', {})
   }
 
-  async store({ request, response, auth, session }: HttpContext) {
+  async store({ request, response, auth, session, i18n }: HttpContext) {
     const { fullName, email, password } = await request.validateUsing(signUpValidator)
 
     const user = await User.create({ fullName, email, password })
 
     await auth.use('web').login(user)
 
-    session.flash('success', "You've signed up successfully!")
+    session.flash('success', i18n.t('flash.signedUp'))
 
     return response.redirect().toIntendedRoute('home')
   }

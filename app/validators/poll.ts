@@ -7,7 +7,7 @@ const notGreaterThanOptionsLength = vine.createRule((value, _, field) => {
   if (maxChoicesLength > optionsLength) {
     field.report(
       'The {{ field }} field must not be greater than the number of options which is {{ max }}.',
-      'maxChoices.notGreaterThanOptionsLength',
+      'notGreaterThanOptionsLength',
       field,
       { max: optionsLength }
     )

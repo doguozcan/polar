@@ -2,9 +2,11 @@
 import { usePage } from '@inertiajs/vue3'
 import { ListChecks, ListPlus, LogOut, UserKey, UserPlus } from '@lucide/vue'
 import { computed } from 'vue'
+import { useI18n } from '~/lib/i18n'
 
 const page = usePage()
 const user = computed(() => page.props.user)
+const { t } = useI18n()
 </script>
 
 <template>
@@ -16,33 +18,34 @@ const user = computed(() => page.props.user)
 
       <NavigationBarButton v-if="user" route="polls.index">
         <ListChecks />
-        Polls
+        {{ t('nav.polls') }}
       </NavigationBarButton>
 
       <NavigationBarButton v-if="user" route="polls.create">
         <ListPlus />
-        Create Poll
+        {{ t('nav.createPoll') }}
       </NavigationBarButton>
     </div>
 
     <div class="flex flex-1 justify-end space-x-2">
       <ConfettiToggle v-if="user" />
+      <LocaleSelect />
       <ThemeToggle />
 
       <NavigationBarButton v-if="user" route="session.destroy">
         <LogOut />
-        Sign Out
+        {{ t('nav.signOut') }}
       </NavigationBarButton>
 
       <template v-else>
         <NavigationBarButton route="session.create">
           <UserKey />
-          Sign In
+          {{ t('nav.signIn') }}
         </NavigationBarButton>
 
         <NavigationBarButton route="registration.create">
           <UserPlus />
-          Sign Up
+          {{ t('nav.signUp') }}
         </NavigationBarButton>
       </template>
     </div>

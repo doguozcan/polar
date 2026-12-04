@@ -64,7 +64,7 @@ export default class PollsController {
     })
   }
 
-  async store({ request, response, auth, session }: HttpContext) {
+  async store({ request, response, auth, session, i18n }: HttpContext) {
     const { options, allowMultiple, maxChoices, ...payload } =
       await request.validateUsing(createPollValidator)
 
@@ -91,16 +91,16 @@ export default class PollsController {
       )
     })
 
-    session.flash('success', 'Your poll has been created successfully!')
+    session.flash('success', i18n.t('flash.pollCreated'))
 
     return response.redirect().toRoute('polls.index')
   }
 
-  async close({ params, response, bouncer, session }: HttpContext) {
+  async close({ params, response, bouncer, session, i18n }: HttpContext) {
     const poll = await Poll.findByOrFail('publicId', params.id)
 
     if (await bouncer.with(PollPolicy).denies('close', poll)) {
-      session.flash('error', 'You cannot close this poll!')
+      session.flash('error', i18n.t('flash.cannotClose'))
 
       return response.redirect().toRoute('polls.show', { id: poll.publicId })
     }
@@ -108,23 +108,23 @@ export default class PollsController {
     poll.closedAt = DateTime.now()
     await poll.save()
 
-    session.flash('success', 'The poll has been closed!')
+    session.flash('success', i18n.t('flash.pollClosed'))
 
     return response.redirect().toRoute('polls.show', { id: poll.publicId })
   }
 
-  async destroy({ params, response, bouncer, session }: HttpContext) {
+  async destroy({ params, response, bouncer, session, i18n }: HttpContext) {
     const poll = await Poll.findByOrFail('publicId', params.id)
 
     if (await bouncer.with(PollPolicy).denies('delete', poll)) {
-      session.flash('error', 'You cannot delete this poll!')
+      session.flash('error', i18n.t('flash.cannotDelete'))
 
       return response.redirect().toRoute('polls.show', { id: poll.publicId })
     }
 
     await poll.delete()
 
-    session.flash('success', 'The poll has been deleted successfully!')
+    session.flash('success', i18n.t('flash.pollDeleted'))
 
     return response.redirect().toRoute('polls.index')
   }

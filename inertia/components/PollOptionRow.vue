@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from '~/lib/i18n'
+
 defineProps<{ label: string; votes?: number; percentage?: number }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -21,7 +25,7 @@ defineProps<{ label: string; votes?: number; percentage?: number }>()
       v-if="percentage !== undefined"
       class="relative ml-auto text-sm text-muted-foreground tabular-nums"
     >
-      {{ votes }} {{ votes === 1 ? 'vote' : 'votes' }} · {{ percentage }}%
+      {{ t('polls.show.optionVotes', { count: votes ?? 0 }) }} · {{ percentage }}%
     </span>
   </Label>
 </template>

@@ -1,0 +1,4 @@
+{
+  "E_INVALID_CREDENTIALS": "E-posta veya şifre hatalı",
+  "E_TOO_MANY_REQUESTS": "Çok fazla istek gönderildi. Lütfen daha sonra tekrar dene."
+}

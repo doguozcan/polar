@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "polls": "Anketler",
+    "createPoll": "Anket Oluştur",
+    "signIn": "Giriş Yap",
+    "signUp": "Kayıt Ol",
+    "signOut": "Çıkış Yap",
+    "language": "Dil",
+    "enableConfetti": "Konfetiyi aç",
+    "disableConfetti": "Konfetiyi kapat"
+  },
+  "home": {
+    "title": "Ana Sayfa",
+    "badge": "Anket yapmanın kolay yolu",
+    "heading": "Polar ile her şeyi sor",
+    "subheading": "Saniyeler içinde bir anket oluştur, paylaş ve oyların gelişini izle.",
+    "createPoll": "Anket oluştur",
+    "browsePolls": "Anketlere göz at",
+    "getStarted": "Hemen başla",
+    "signIn": "Giriş yap",
+    "viewSource": "Kaynak kodunu görüntüle",
+    "features": {
+      "create": {
+        "title": "Anket oluştur",
+        "description": "100'e kadar seçenek ekle, sürükleyerek sırala ve bir ya da daha fazla seçime izin ver."
+      },
+      "vote": {
+        "title": "Tek oy",
+        "description": "Her hesap bir ankette yalnızca bir kez oy verir, böylece sonuçlar adil kalır."
+      },
+      "results": {
+        "title": "Sonuçları yönet",
+        "description": "Sonuçları herkese göster, yalnızca oy verenlere aç ya da kendine sakla."
+      },
+      "deadline": {
+        "title": "Son tarih belirle",
+        "description": "Anketi seçtiğin tarih ve saatte kapat ya da sonsuza kadar açık bırak."
+      }
+    }
+  },
+  "auth": {
+    "email": "E-posta",
+    "password": "Şifre",
+    "signIn": {
+      "title": "Giriş Yap",
+      "heading": "Tekrar Hoş Geldin!",
+      "description": "Hesabına erişmek için bilgilerini gir.",
+      "rememberMe": "Beni hatırla",
+      "submit": "Giriş Yap",
+      "noAccount": "Hesabın yok mu?",
+      "signUpLink": "Kayıt ol!"
+    },
+    "signUp": {
+      "title": "Kayıt Ol",
+      "heading": "Hemen Başla!",
+      "description": "Bilgilerini girerek hesabını oluştur.",
+      "fullName": "Ad Soyad",
+      "passwordConfirmation": "Şifre Tekrarı",
+      "submit": "Kayıt Ol",
+      "haveAccount": "Zaten hesabın var mı?",
+      "signInLink": "Giriş yap!"
+    }
+  },
+  "polls": {
+    "open": "Açık",
+    "closed": "Kapalı",
+    "neverExpires": "Süresiz",
+    "index": {
+      "title": "Anketler",
+      "all": "Tüm anketler",
+      "mine": "Anketlerim",
+      "emptyMine": "Henüz hiç anket oluşturmadın.",
+      "emptyAll": "Henüz anket yok.",
+      "unknownOwner": "Bilinmiyor",
+      "votes": "{count} oy",
+      "upToChoices": "En fazla {count} seçim",
+      "createdAt": "{date} tarihinde oluşturuldu",
+      "closedAt": "{date} tarihinde kapandı",
+      "expiredAt": "{date} tarihinde sona erdi",
+      "daysLeft": "{days} gün {hours} saat kaldı",
+      "hoursLeft": "{hours} saat {minutes} dakika kaldı",
+      "minutesLeft": "{minutes} dakika kaldı",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "page": "Sayfa {current} / {last}"
+    },
+    "create": {
+      "title": "Anket Oluştur",
+      "heading": "Bir anket oluştur!",
+      "description": "Bir soru belirle ve insanlara seçebilecekleri seçenekler sun.",
+      "titleLabel": "Başlık",
+      "descriptionLabel": "Açıklama",
+      "optional": "(isteğe bağlı)",
+      "options": "Seçenekler",
+      "addOption": "Seçenek ekle",
+      "allowMultiple": "Birden fazla seçime izin ver",
+      "maxChoices": "En Fazla Seçim",
+      "resultsVisibility": "Sonuçların Görünürlüğü",
+      "visibility": {
+        "public": "Herkese açık",
+        "after_vote": "Oy verdikten sonra",
+        "owner": "Yalnızca sahibi"
+      },
+      "neverExpires": "Anketin süresi dolmasın",
+      "closesAt": "Kapanış Tarihi",
+      "closingTime": "Kapanış saati",
+      "submit": "Oluştur"
+    },
+    "show": {
+      "chooseUpTo": "En fazla {count} seçenek seç.",
+      "vote": "Oy Ver",
+      "voted": "Bu ankette oy kullandın.",
+      "votersCount": "{count} kişi oy verdi.",
+      "optionVotes": "{count} oy",
+      "visibility": {
+        "public": "Sonuçlar herkese açık.",
+        "after_vote": "Sonuçlar oy verdikten sonra görünür.",
+        "owner": "Sonuçları yalnızca anket sahibi görebilir."
+      },
+      "closedAt": "{date} tarihinde kapandı",
+      "closesAt": "{date} tarihinde kapanıyor",
+      "share": "Anketi paylaş",
+      "linkCopied": "Anket bağlantısı kopyalandı!",
+      "cancel": "Vazgeç",
+      "close": {
+        "button": "Anketi kapat",
+        "title": "Bu anket kapatılsın mı?",
+        "description": "Artık kimse oy veremeyecek. Bu işlem geri alınamaz."
+      },
+      "delete": {
+        "button": "Anketi sil",
+        "title": "Bu anket silinsin mi?",
+        "description": "Anket, seçenekleri ve tüm oyları kalıcı olarak silinecek. Bu işlem geri alınamaz."
+      }
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Sayfa bulunamadı",
+      "description": "Aradığın sayfa mevcut değil ya da taşınmış."
+    },
+    "serverError": {
+      "title": "Bir şeyler ters gitti",
+      "description": "Bizim tarafımızda beklenmeyen bir hata oluştu. Lütfen birazdan tekrar dene."
+    },
+    "tryAgain": "Tekrar dene",
+    "goHome": "Ana sayfaya dön"
+  }
+}

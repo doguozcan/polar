@@ -1,0 +1,45 @@
+{
+  "shared": {
+    "fields": {
+      "fullName": "Ad soyad",
+      "email": "E-posta",
+      "password": "Şifre",
+      "passwordConfirmation": "Şifre tekrarı",
+      "title": "Başlık",
+      "description": "Açıklama",
+      "options": "Seçenekler",
+      "maxChoices": "En fazla seçim",
+      "resultsVisibility": "Sonuçların görünürlüğü",
+      "closesAt": "Kapanış tarihi",
+      "choices": "Seçimler"
+    },
+    "messages": {
+      "required": "{field} alanı zorunludur.",
+      "string": "{field} alanı metin olmalıdır.",
+      "email": "{field} alanı geçerli bir e-posta adresi olmalıdır.",
+      "minLength": "{field} alanı en az {min} karakter olmalıdır.",
+      "maxLength": "{field} alanı en fazla {max} karakter olabilir.",
+      "sameAs": "{field} ile {otherField} aynı olmalıdır.",
+      "boolean": "Değer doğru ya da yanlış olmalıdır.",
+      "number": "{field} alanı bir sayı olmalıdır.",
+      "min": "{field} alanı en az {min} olmalıdır.",
+      "withoutDecimals": "{field} alanı tam sayı olmalıdır.",
+      "enum": "Seçilen {field} değeri geçersiz.",
+      "distinct": "{field} alanında aynı değerden birden fazla var.",
+      "date": "{field} alanı geçerli bir tarih olmalıdır.",
+      "array.minLength": "{field} alanında en az {min} öğe olmalıdır.",
+      "array.maxLength": "{field} alanında en fazla {max} öğe olabilir.",
+      "date.after": "{field} ileri bir tarih olmalıdır.",
+      "database.unique": "{field} zaten kullanılıyor.",
+      "notGreaterThanOptionsLength": "{field}, seçenek sayısından ({max}) büyük olamaz.",
+      "belongsToPoll": "Seçilen seçenek bu ankete ait değil.",
+      "maxChoicesExceeded": "En fazla {max} seçenek seçebilirsin.",
+      "choices": {
+        "required": "Lütfen bir seçenek seç.",
+        "*": {
+          "required": "Lütfen bir seçenek seç."
+        }
+      }
+    }
+  }
+}

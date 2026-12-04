@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "polls": "Polls",
+    "createPoll": "Create Poll",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out",
+    "language": "Language",
+    "enableConfetti": "Enable confetti",
+    "disableConfetti": "Disable confetti"
+  },
+  "home": {
+    "title": "Home",
+    "badge": "Polls made simple",
+    "heading": "Ask anything with Polar",
+    "subheading": "Create a poll in seconds, share it, and watch the votes come in.",
+    "createPoll": "Create a poll",
+    "browsePolls": "Browse polls",
+    "getStarted": "Get started",
+    "signIn": "Sign in",
+    "viewSource": "View the source code",
+    "features": {
+      "create": {
+        "title": "Create polls",
+        "description": "Add up to 100 options, drag them into order and allow one or more choices."
+      },
+      "vote": {
+        "title": "Vote once",
+        "description": "Every account gets a single vote per poll, so results stay fair."
+      },
+      "results": {
+        "title": "Control results",
+        "description": "Show results to everyone, only after voting, or keep them to yourself."
+      },
+      "deadline": {
+        "title": "Set a deadline",
+        "description": "Close a poll at a date and time you choose, or keep it open forever."
+      }
+    }
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "signIn": {
+      "title": "Sign In",
+      "heading": "Welcome Back!",
+      "description": "Enter your credentials to access your account.",
+      "rememberMe": "Remember me",
+      "submit": "Sign In",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up!"
+    },
+    "signUp": {
+      "title": "Sign Up",
+      "heading": "Get Started!",
+      "description": "Create your account by entering your details.",
+      "fullName": "Full Name",
+      "passwordConfirmation": "Password Confirmation",
+      "submit": "Sign Up",
+      "haveAccount": "Already have an account?",
+      "signInLink": "Sign in!"
+    }
+  },
+  "polls": {
+    "open": "Open",
+    "closed": "Closed",
+    "neverExpires": "Never expires",
+    "index": {
+      "title": "Polls",
+      "all": "All polls",
+      "mine": "My polls",
+      "emptyMine": "You haven't created any polls yet.",
+      "emptyAll": "No polls yet.",
+      "unknownOwner": "Unknown",
+      "votes": "{count, plural, one {# vote} other {# votes}}",
+      "upToChoices": "Up to {count} choices",
+      "createdAt": "Created {date}",
+      "closedAt": "Closed {date}",
+      "expiredAt": "Expired {date}",
+      "daysLeft": "{days, plural, one {# day} other {# days}} {hours, plural, one {# hour} other {# hours}} left",
+      "hoursLeft": "{hours, plural, one {# hour} other {# hours}} {minutes, plural, one {# minute} other {# minutes}} left",
+      "minutesLeft": "{minutes, plural, one {# minute} other {# minutes}} left",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {current} of {last}"
+    },
+    "create": {
+      "title": "Create Poll",
+      "heading": "Create a poll!",
+      "description": "Set up a question and give people options to choose from.",
+      "titleLabel": "Title",
+      "descriptionLabel": "Description",
+      "optional": "(optional)",
+      "options": "Options",
+      "addOption": "Add option",
+      "allowMultiple": "Allow multiple choices",
+      "maxChoices": "Maximum Choices",
+      "resultsVisibility": "Results Visibility",
+      "visibility": {
+        "public": "Public",
+        "after_vote": "After vote",
+        "owner": "Owner"
+      },
+      "neverExpires": "Poll never expires",
+      "closesAt": "Closes At",
+      "closingTime": "Closing time",
+      "submit": "Create"
+    },
+    "show": {
+      "chooseUpTo": "Choose up to {count} options.",
+      "vote": "Vote",
+      "voted": "You voted on this poll.",
+      "votersCount": "{count, plural, one {# person} other {# people}} voted.",
+      "optionVotes": "{count, plural, one {# vote} other {# votes}}",
+      "visibility": {
+        "public": "Results are public.",
+        "after_vote": "Results will be revealed after voting.",
+        "owner": "Results are available only to the poll owner."
+      },
+      "closedAt": "Closed {date}",
+      "closesAt": "Closes {date}",
+      "share": "Share poll",
+      "linkCopied": "The poll link has been copied!",
+      "cancel": "Cancel",
+      "close": {
+        "button": "Close poll",
+        "title": "Close this poll?",
+        "description": "Nobody will be able to vote anymore. This cannot be undone."
+      },
+      "delete": {
+        "button": "Delete poll",
+        "title": "Delete this poll?",
+        "description": "The poll, its options and all of its votes will be permanently deleted. This cannot be undone."
+      }
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has been moved."
+    },
+    "serverError": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred on our side. Please try again in a moment."
+    },
+    "tryAgain": "Try again",
+    "goHome": "Go to home page"
+  }
+}

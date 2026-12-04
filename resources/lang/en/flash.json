@@ -1,0 +1,12 @@
+{
+  "signedIn": "You've signed in successfully!",
+  "signedOut": "You've signed out successfully!",
+  "signedUp": "You've signed up successfully!",
+  "alreadyVoted": "You have already voted on this poll!",
+  "voteRecorded": "Your vote has been recorded!",
+  "pollCreated": "Your poll has been created successfully!",
+  "cannotClose": "You cannot close this poll!",
+  "pollClosed": "The poll has been closed!",
+  "cannotDelete": "You cannot delete this poll!",
+  "pollDeleted": "The poll has been deleted successfully!"
+}

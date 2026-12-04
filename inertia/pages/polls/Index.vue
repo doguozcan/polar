@@ -11,6 +11,7 @@ import {
   User,
   Users,
 } from '@lucide/vue'
+import { useI18n } from '~/lib/i18n'
 
 const props = defineProps<{
   polls: {
@@ -23,63 +24,61 @@ const props = defineProps<{
   filter: 'all' | 'mine'
 }>()
 
+const { t, formatDate: format } = useI18n()
+
 function pageQuery(page: number) {
   return props.filter === 'mine' ? { page, filter: 'mine' } : { page }
 }
 
-function plural(count: number, word: string) {
-  return `${count} ${word}${count === 1 ? '' : 's'}`
-}
-
 function formatDate(date: string) {
-  return new Date(date).toLocaleDateString('en-US', { dateStyle: 'long' })
+  return format(date, { dateStyle: 'long' })
 }
 
 function timeLeft(poll: Data.Poll) {
   if (poll.closedAt) {
-    return `Closed ${formatDate(poll.closedAt)}`
+    return t('polls.index.closedAt', { date: formatDate(poll.closedAt) })
   }
 
   if (!poll.closesAt) {
-    return 'Never expires'
+    return t('polls.neverExpires')
   }
 
   const minutes = Math.floor((new Date(poll.closesAt).getTime() - Date.now()) / 60_000)
 
   if (minutes <= 0) {
-    return `Expired ${formatDate(poll.closesAt)}`
+    return t('polls.index.expiredAt', { date: formatDate(poll.closesAt) })
   }
 
   const days = Math.floor(minutes / 1440)
   const hours = Math.floor((minutes % 1440) / 60)
 
   if (days > 0) {
-    return `${plural(days, 'day')} ${plural(hours, 'hour')} left`
+    return t('polls.index.daysLeft', { days, hours })
   }
 
   if (hours > 0) {
-    return `${plural(hours, 'hour')} ${plural(minutes % 60, 'minute')} left`
+    return t('polls.index.hoursLeft', { hours, minutes: minutes % 60 })
   }
 
-  return `${plural(minutes, 'minute')} left`
+  return t('polls.index.minutesLeft', { minutes })
 }
 </script>
 
 <template>
-  <Head title="Polls" />
+  <Head :title="t('polls.index.title')" />
 
   <div class="w-full max-w-5xl mx-auto flex flex-col gap-6 py-6">
     <div class="flex gap-2">
       <Button as-child size="sm" :variant="filter === 'all' ? 'default' : 'outline'">
-        <Link route="polls.index">All polls</Link>
+        <Link route="polls.index">{{ t('polls.index.all') }}</Link>
       </Button>
       <Button as-child size="sm" :variant="filter === 'mine' ? 'default' : 'outline'">
-        <Link route="polls.index" :qs="{ filter: 'mine' }">My polls</Link>
+        <Link route="polls.index" :qs="{ filter: 'mine' }">{{ t('polls.index.mine') }}</Link>
       </Button>
     </div>
 
     <p v-if="polls.data.length === 0" class="text-muted-foreground">
-      {{ filter === 'mine' ? "You haven't created any polls yet." : 'No polls yet.' }}
+      {{ filter === 'mine' ? t('polls.index.emptyMine') : t('polls.index.emptyAll') }}
     </p>
 
     <Card v-for="poll in polls.data" :key="poll.publicId">
@@ -92,7 +91,7 @@ function timeLeft(poll: Data.Poll) {
         <CardDescription v-if="poll.description">{{ poll.description }}</CardDescription>
         <CardAction>
           <Badge :variant="poll.isOpen ? 'default' : 'secondary'">
-            {{ poll.isOpen ? 'Open' : 'Closed' }}
+            {{ poll.isOpen ? t('polls.open') : t('polls.closed') }}
           </Badge>
         </CardAction>
       </CardHeader>
@@ -102,11 +101,11 @@ function timeLeft(poll: Data.Poll) {
       >
         <span class="flex items-center gap-1.5">
           <User />
-          {{ poll.ownerName ?? 'Unknown' }}
+          {{ poll.ownerName ?? t('polls.index.unknownOwner') }}
         </span>
         <span class="flex items-center gap-1.5">
           <Users />
-          {{ plural(poll.votersCount ?? 0, 'vote') }}
+          {{ t('polls.index.votes', { count: poll.votersCount ?? 0 }) }}
         </span>
         <span class="flex items-center gap-1.5">
           <Clock />
@@ -114,11 +113,11 @@ function timeLeft(poll: Data.Poll) {
         </span>
         <span v-if="poll.allowMultiple" class="flex items-center gap-1.5">
           <ListChecks />
-          Up to {{ poll.maxChoices }} choices
+          {{ t('polls.index.upToChoices', { count: poll.maxChoices ?? 0 }) }}
         </span>
         <span v-if="poll.createdAt" class="flex items-center gap-1.5">
           <CalendarDays />
-          Created {{ formatDate(poll.createdAt) }}
+          {{ t('polls.index.createdAt', { date: formatDate(poll.createdAt) }) }}
         </span>
       </CardContent>
     </Card>
@@ -127,16 +126,21 @@ function timeLeft(poll: Data.Poll) {
       <Button v-if="polls.metadata.currentPage > 1" variant="outline" as-child>
         <Link route="polls.index" :qs="pageQuery(polls.metadata.currentPage - 1)">
           <ChevronLeft />
-          Previous
+          {{ t('polls.index.previous') }}
         </Link>
       </Button>
       <Button v-else variant="outline" disabled>
         <ChevronLeft />
-        Previous
+        {{ t('polls.index.previous') }}
       </Button>
 
       <span class="text-sm text-muted-foreground">
-        Page {{ polls.metadata.currentPage }} of {{ polls.metadata.lastPage }}
+        {{
+          t('polls.index.page', {
+            current: polls.metadata.currentPage,
+            last: polls.metadata.lastPage,
+          })
+        }}
       </span>
 
       <Button
@@ -145,12 +149,12 @@ function timeLeft(poll: Data.Poll) {
         as-child
       >
         <Link route="polls.index" :qs="pageQuery(polls.metadata.currentPage + 1)">
-          Next
+          {{ t('polls.index.next') }}
           <ChevronRight />
         </Link>
       </Button>
       <Button v-else variant="outline" disabled>
-        Next
+        {{ t('polls.index.next') }}
         <ChevronRight />
       </Button>
     </div>
