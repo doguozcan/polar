@@ -61,7 +61,7 @@ function updatePage(page: number) {
 
     <UPagination
       v-if="polls.metadata.total > 0"
-      class="flex justify-center mt-4"
+      class="sticky bottom-0 z-10 -mb-4 mt-auto flex justify-center bg-default/80 py-4 backdrop-blur-sm"
       :total="polls.metadata.total"
       :items-per-page="polls.metadata.perPage"
       :page="polls.metadata.currentPage"

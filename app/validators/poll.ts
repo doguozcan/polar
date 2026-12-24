@@ -29,9 +29,9 @@ export const createPollValidator = vine.create({
 
 createPollValidator.messagesProvider = new SimpleMessagesProvider({
   'question.required': 'The question must not be empty.',
-  'question.minLength': 'The question must be greater than {{ min }} characters.',
+  'question.minLength': 'The question must not be smaller than {{ min }} characters.',
   'question.maxLength': 'The question must not be greater than {{ max }} characters.',
   'options.*.required': 'The option must not be empty.',
-  'options.*.minLength': 'The option must be greater than {{ min }} characters.',
+  'options.*.minLength': 'The option must not be smaller than {{ min }} characters.',
   'options.*.maxLength': 'The option must not be greater than {{ max }} characters.',
 })
