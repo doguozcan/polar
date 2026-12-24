@@ -1,0 +1,6 @@
+export const MINIMUM_QUESTION_LENGTH = 2
+export const MAXIMUM_QUESTION_LENGTH = 100
+
+export const MAXIMUM_DESCRIPTION_LENGTH = 200
+
+export const PER_PAGE = 10

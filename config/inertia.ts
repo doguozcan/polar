@@ -1,0 +1,22 @@
+import { defineConfig } from '@adonisjs/inertia'
+
+const inertiaConfig = defineConfig({
+  encryptHistory: true,
+
+  /**
+   * Server-side rendering options.
+   */
+  ssr: {
+    /**
+     * Toggle SSR mode for Inertia pages.
+     */
+    enabled: false,
+
+    /**
+     * Entry file used by the SSR server build.
+     */
+    entrypoint: 'inertia/ssr.ts',
+  },
+})
+
+export default inertiaConfig

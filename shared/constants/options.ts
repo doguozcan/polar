@@ -1,0 +1,5 @@
+export const MINIMUM_OPTION_LENGTH = 2
+export const MAXIMUM_OPTION_LENGTH = 100
+
+export const MINIMUM_OPTION_COUNT = 2
+export const MAXIMUM_OPTION_COUNT = 10
